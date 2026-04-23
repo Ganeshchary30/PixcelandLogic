@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────
+   GLOBAL CSS CUSTOM PROPERTIES
+────────────────────────────────────────────── */
+:root {
+  --mode-bg: #08080f;
+  --mode-surface: #0d0d1a;
+  --mode-card: #111122;
+  --mode-primary: #6366f1;
+  --mode-accent: #a855f7;
+  --mode-border: #2a2a4a;
+  --mode-text: #e2e8f0;
+  --mode-muted: #94a3b8;
+  --mode-glow: 0 0 30px rgba(99, 102, 241, 0.4);
+  --mode-gradient-from: #6366f1;
+  --mode-gradient-to: #a855f7;
+  transition:
+    background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-mode="photo"] {
+  --mode-bg: #0f0a05;
+  --mode-surface: #1a1008;
+  --mode-card: #1f1510;
+  --mode-primary: #d4a853;
+  --mode-accent: #e8c27a;
+  --mode-border: #3a2a18;
+  --mode-text: #f5efe6;
+  --mode-muted: #c4a882;
+  --mode-glow: 0 0 30px rgba(212, 168, 83, 0.4);
+  --mode-gradient-from: #d4a853;
+  --mode-gradient-to: #e8c27a;
+}
+
+/* ──────────────────────────────────────────────
+   BASE STYLES
+────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--mode-bg);
+  color: var(--mode-text);
+  overflow-x: hidden;
+  transition:
+    background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s ease;
+}
+
+/* ──────────────────────────────────────────────
+   CUSTOM SCROLLBAR
+────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--mode-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--mode-primary);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mode-accent);
+}
+
+/* ──────────────────────────────────────────────
+   SELECTION
+────────────────────────────────────────────── */
+::selection {
+  background: var(--mode-primary);
+  color: white;
+}
+
+/* ──────────────────────────────────────────────
+   REUSABLE UTILITY CLASSES
+────────────────────────────────────────────── */
+@layer components {
+  /* Glass card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--mode-primary);
+    box-shadow: var(--mode-glow);
+    transform: translateY(-4px);
+  }
+
+  /* Glow text */
+  .glow-text {
+    text-shadow: 0 0 20px var(--mode-primary), 0 0 40px var(--mode-primary);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--mode-gradient-from), var(--mode-gradient-to));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--mode-gradient-from), var(--mode-gradient-to));
+    color: white;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    filter: brightness(1.1);
+  }
+
+  /* Outline button */
+  .btn-outline {
+    background: transparent;
+    color: var(--mode-text);
+    font-weight: 600;
+    padding: 11px 27px;
+    border-radius: 50px;
+    border: 1px solid var(--mode-border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    border-color: var(--mode-primary);
+    color: var(--mode-primary);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Section wrapper */
+  .section-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Section heading */
+  .section-heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  /* Mode-aware card */
+  .mode-card {
+    background: var(--mode-card);
+    border: 1px solid var(--mode-border);
+    border-radius: 16px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .mode-card:hover {
+    border-color: var(--mode-primary);
+    box-shadow: var(--mode-glow);
+    transform: translateY(-4px);
+  }
+
+  /* Timeline connector */
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--mode-primary), var(--mode-accent));
+    transform: translateX(-50%);
+  }
+
+  /* Skill logo card */
+  .skill-card {
+    background: var(--mode-card);
+    border: 1px solid var(--mode-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+  }
+  .skill-card:hover {
+    border-color: var(--mode-primary);
+    box-shadow: var(--mode-glow);
+    transform: scale(1.05) translateY(-4px);
+  }
+  .skill-card img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+  }
+}
+
+/* ──────────────────────────────────────────────
+   CURSOR GLOW
+────────────────────────────────────────────── */
+.cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, var(--mode-primary) 0%, transparent 70%);
+  opacity: 0.06;
+  transform: translate(-50%, -50%);
+  transition: background 0.7s ease;
+}
+
+/* ──────────────────────────────────────────────
+   HERO CANVAS
+────────────────────────────────────────────── */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ──────────────────────────────────────────────
+   PHOTO MODE OVERRIDES
+────────────────────────────────────────────── */
+[data-mode="photo"] .btn-primary {
+  box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3);
+}
+[data-mode="photo"] .btn-primary:hover {
+  box-shadow: 0 8px 25px rgba(212, 168, 83, 0.5);
+}
+[data-mode="photo"] .btn-outline:hover {
+  border-color: var(--mode-primary);
+  color: var(--mode-primary);
+  box-shadow: 0 0 15px rgba(212, 168, 83, 0.2);
+}
+[data-mode="photo"] .section-heading {
+  font-family: 'Playfair Display', serif;
+}
+[data-mode="photo"] body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ──────────────────────────────────────────────
+   DEVELOPER MODE OVERRIDES
+────────────────────────────────────────────── */
+[data-mode="dev"] .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ──────────────────────────────────────────────
+   LIGHTBOX OVERRIDES (react-photo-view)
+────────────────────────────────────────────── */
+.PhotoView-Portal {
+  z-index: 9999 !important;
+}
+
+/* ──────────────────────────────────────────────
+   MASONRY GRID
+────────────────────────────────────────────── */
+.masonry-grid {
+  columns: 3;
+  column-gap: 16px;
+}
+.masonry-grid > * {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+@media (max-width: 768px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+@media (max-width: 480px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   RESPONSIVE HELPERS
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .section-heading {
+    font-size: 1.75rem;
+  }
+}
