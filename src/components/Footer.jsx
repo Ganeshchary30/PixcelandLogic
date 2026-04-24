@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GitBranch, Link, Share2, Code2, Camera, ArrowUp } from 'lucide-react';
+import { Code2, Camera, ArrowUp } from 'lucide-react';
+import { GithubIcon as Github, LinkedinIcon as Linkedin, InstagramIcon as Instagram } from './Icons';
 import { useMode } from '../context/ModeContext';
 
 const footerLinks = [
@@ -56,9 +57,9 @@ export default function Footer() {
           {/* Socials */}
           <div className="flex gap-3">
             {[
-              { Icon: GitBranch, href: 'https://github.com/laxmiganeshchary', label: 'GitHub' },
-              { Icon: Link, href: 'https://linkedin.com/in/laxmiganeshchary-velisoju-648099282', label: 'LinkedIn' },
-              { Icon: Share2, href: 'https://instagram.com', label: 'Instagram' },
+              ...(isDev ? [{ Icon: Github, href: 'https://github.com/Ganeshchary30', label: 'GitHub' }] : []),
+              { Icon: Linkedin, href: 'https://linkedin.com/in/laxmiganeshchary-velisoju-648099282', label: 'LinkedIn' },
+              { Icon: Instagram, href: 'https://www.instagram.com/_.ganesh._photography._?igsh=MTZlMDg1cGFxZzd0eA==', label: 'Instagram' },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}

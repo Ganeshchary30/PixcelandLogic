@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowDown, GitBranch, Link, Share2, Code2, Camera, ExternalLink } from 'lucide-react';
+import { ArrowDown, Code2, Camera, ExternalLink } from 'lucide-react';
+import { GithubIcon as Github, LinkedinIcon as Linkedin, InstagramIcon as Instagram } from './Icons';
 import { useMode } from '../context/ModeContext';
 
 /* ─── Anti-gravity physics particles ─── */
@@ -288,6 +289,11 @@ export default function Hero() {
           <a href="#contact" className="btn-outline" id="hero-cta-contact">
             Contact Me
           </a>
+          {isDev && (
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ display: 'flex', alignItems: 'center', gap: '8px' }} id="hero-cta-resume">
+              <ExternalLink size={16} /> Resume
+            </a>
+          )}
         </motion.div>
 
         {/* Social links */}
@@ -298,9 +304,9 @@ export default function Hero() {
           className="flex items-center gap-4"
         >
           {[
-            { Icon: GitBranch, href: 'https://github.com/laxmiganeshchary', label: 'GitHub' },
-            { Icon: Link, href: 'https://linkedin.com/in/laxmiganeshchary-velisoju-648099282', label: 'LinkedIn' },
-            { Icon: Share2, href: 'https://instagram.com', label: 'Instagram' },
+            ...(isDev ? [{ Icon: Github, href: 'https://github.com/Ganeshchary30', label: 'GitHub' }] : []),
+            { Icon: Linkedin, href: 'https://linkedin.com/in/laxmiganeshchary-velisoju-648099282', label: 'LinkedIn' },
+            { Icon: Instagram, href: 'https://www.instagram.com/_.ganesh._photography._?igsh=MTZlMDg1cGFxZzd0eA==', label: 'Instagram' },
           ].map(({ Icon, href, label }) => (
             <a
               key={label}

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Terminal, Aperture, Zap, Heart } from 'lucide-react';
 import { useMode } from '../context/ModeContext';
-import profilePhoto from '../assets/profile.jpg';
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -64,7 +64,7 @@ export default function About() {
                   >
                     {/* Actual profile photo */}
                     <img
-                      src={profilePhoto}
+                      src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=800"
                       alt="Laxmiganesh Chary"
                       className="w-full h-full object-cover object-top"
                     />

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Send, Mail, Phone, MapPin, GitBranch, Link, Share2, CheckCircle, AlertCircle } from 'lucide-react';
+import { Send, Mail, Phone, MapPin, CheckCircle, AlertCircle } from 'lucide-react';
+import { GithubIcon as Github, LinkedinIcon as Linkedin, InstagramIcon as Instagram } from './Icons';
 import { useMode } from '../context/ModeContext';
 
 export default function Contact() {
@@ -36,9 +37,9 @@ export default function Contact() {
   };
 
   const socials = [
-    { Icon: GitBranch, href: 'https://github.com/laxmiganeshchary', label: 'GitHub' },
-    { Icon: Link, href: 'https://linkedin.com/in/laxmiganeshchary-velisoju-648099282', label: 'LinkedIn' },
-    { Icon: Share2, href: 'https://instagram.com', label: 'Instagram' },
+    ...(isDev ? [{ Icon: Github, href: 'https://github.com/Ganeshchary30', label: 'GitHub' }] : []),
+    { Icon: Linkedin, href: 'https://linkedin.com/in/laxmiganeshchary-velisoju-648099282', label: 'LinkedIn' },
+    { Icon: Instagram, href: 'https://www.instagram.com/_.ganesh._photography._?igsh=MTZlMDg1cGFxZzd0eA==', label: 'Instagram' },
   ];
 
   const inputStyle = {
