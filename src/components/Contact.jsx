@@ -18,17 +18,25 @@ export default function Contact() {
     if (!form.name || !form.email || !form.message) return;
     setStatus('loading');
     try {
-      const res = await fetch('http://localhost:3001/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: '860a0cb6-c19a-45b6-b6c6-a05b160f892f',
+          subject: `New Portfolio Message from ${form.name}`,
+          from_name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
       });
-      if (res.ok) {
+      const data = await res.json();
+      if (data.success) {
         setStatus('success');
         setForm({ name: '', email: '', message: '' });
         setTimeout(() => setStatus(null), 5000);
       } else {
         setStatus('error');
+        setTimeout(() => setStatus(null), 4000);
       }
     } catch {
       setStatus('error');
