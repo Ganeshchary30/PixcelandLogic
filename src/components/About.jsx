@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Terminal, Aperture, Zap, Heart } from 'lucide-react';
 import { useMode } from '../context/ModeContext';
+import profileImg from '../assets/profile.png';
 
 
 const fadeUp = {
@@ -62,11 +63,22 @@ export default function About() {
                     transition={{ duration: 0.5 }}
                     className="w-full h-full relative"
                   >
+                    {/* Blurred background to fill the frame aesthetically */}
+                    <div 
+                      className="absolute inset-0 z-0 opacity-50 blur-xl scale-110 transition-all duration-500"
+                      style={{ 
+                        backgroundImage: `url(${profileImg})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center'
+                      }}
+                    />
+
                     {/* Actual profile photo */}
                     <img
-                      src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=800"
+                      src={profileImg}
                       alt="Laxmiganesh Chary"
-                      className="w-full h-full object-cover object-top"
+                      className="relative z-10 w-full h-full object-contain p-2 md:p-4 drop-shadow-2xl"
+                      style={{ objectPosition: 'center' }}
                     />
 
                     {/* Cinematic gradient overlay at bottom */}
